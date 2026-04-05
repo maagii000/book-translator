@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  translator_api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: book-translator-api
+    container_name: translator_api
+    restart: always
+    ports:
+      - "8000:8000"
+    environment:
+      # Optional: Explicitly define environment variables here
+      - PYTHONUNBUFFERED=1
+    env_file:
+      - .env.local

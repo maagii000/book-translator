@@ -1,0 +1,485 @@
+.main {
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 4rem 1.5rem 3rem;
+  background: #0e0e0e;
+  font-family: 'Georgia', 'Times New Roman', serif;
+}
+
+.container {
+  width: 100%;
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.logo {
+  font-size: 2.5rem;
+  color: #c8a96e;
+  margin-bottom: 0.75rem;
+  letter-spacing: 0.1em;
+}
+
+.title {
+  font-size: 1.75rem;
+  font-weight: 400;
+  color: #e8e0d0;
+  margin: 0 0 0.5rem;
+  letter-spacing: 0.02em;
+}
+
+.subtitle {
+  font-size: 0.85rem;
+  color: #666;
+  line-height: 1.6;
+  max-width: 420px;
+  margin: 0 auto;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Dropzone */
+.dropzone {
+  border: 1px dashed #333;
+  border-radius: 12px;
+  padding: 3rem 2rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: #111;
+  color: #888;
+}
+
+.dropzone:hover {
+  border-color: #c8a96e44;
+  background: #141210;
+  color: #aaa;
+}
+
+.dragActive {
+  border-color: #c8a96e;
+  background: #141210;
+  color: #c8a96e;
+}
+
+.dropIcon {
+  margin-bottom: 1rem;
+  opacity: 0.6;
+}
+
+.dragActive .dropIcon {
+  opacity: 1;
+}
+
+.dropTitle {
+  font-size: 1rem;
+  color: #ccc;
+  margin: 0 0 0.4rem;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 400;
+}
+
+.dropSub {
+  font-size: 0.8rem;
+  color: #555;
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* File card */
+.fileCard {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: #111;
+  border: 1px solid #222;
+  border-radius: 10px;
+}
+
+.fileIcon {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 4px 6px;
+  border-radius: 4px;
+  background: #c8a96e22;
+  color: #c8a96e;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.fileInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.fileName {
+  font-size: 0.9rem;
+  color: #ddd;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fileSize {
+  font-size: 0.75rem;
+  color: #555;
+  margin-top: 2px;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.removeBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #555;
+  font-size: 14px;
+  padding: 4px 6px;
+  border-radius: 4px;
+  transition: color 0.15s;
+}
+
+.removeBtn:hover {
+  color: #888;
+}
+
+/* Options row */
+.optionsRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.langBadge {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.langFrom {
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: #1a1a1a;
+  border: 1px solid #333;
+  color: #888;
+}
+
+.arrow {
+  color: #444;
+}
+
+.langTo {
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: #1a1510;
+  border: 1px solid #c8a96e44;
+  color: #c8a96e;
+}
+
+.translateBtn {
+  padding: 10px 28px;
+  border-radius: 8px;
+  background: #c8a96e;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-family: 'Georgia', serif;
+  color: #1a1108;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: all 0.15s;
+}
+
+.translateBtn:hover {
+  background: #d4b87a;
+  transform: translateY(-1px);
+}
+
+.translateBtn:active {
+  transform: translateY(0);
+}
+
+/* Progress */
+.progressCard {
+  padding: 1.5rem;
+  background: #111;
+  border: 1px solid #222;
+  border-radius: 12px;
+}
+
+.progressHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.progressLabel {
+  font-size: 0.85rem;
+  color: #aaa;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.progressPct {
+  font-size: 0.8rem;
+  color: #c8a96e;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.progressBar {
+  height: 2px;
+  background: #222;
+  border-radius: 1px;
+  overflow: hidden;
+  margin-bottom: 1.25rem;
+}
+
+.progressFill {
+  height: 100%;
+  background: #c8a96e;
+  border-radius: 1px;
+  transition: width 0.6s ease;
+}
+
+.stages {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.stage {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: #444;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.stageDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #333;
+  transition: background 0.3s;
+}
+
+.stageDone .stageDot {
+  background: #c8a96e;
+}
+
+.stageDone {
+  color: #666;
+}
+
+.stageActive .stageDot {
+  background: #c8a96e;
+  box-shadow: 0 0 6px #c8a96e88;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.stageActive {
+  color: #c8a96e;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* Done card */
+.doneCard {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  background: #111;
+  border: 1px solid #c8a96e33;
+  border-radius: 12px;
+}
+
+.doneCheck {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #c8a96e22;
+  border: 1px solid #c8a96e55;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #c8a96e;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.doneText {
+  flex: 1;
+  min-width: 0;
+}
+
+.doneName {
+  font-size: 0.9rem;
+  color: #ddd;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.doneSub {
+  font-size: 0.75rem;
+  color: #666;
+  margin-top: 2px;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.doneActions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.downloadBtn {
+  padding: 8px 18px;
+  border-radius: 6px;
+  background: #c8a96e;
+  color: #1a1108;
+  font-size: 0.8rem;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+
+.downloadBtn:hover {
+  background: #d4b87a;
+}
+
+.newBtn {
+  padding: 8px 14px;
+  border-radius: 6px;
+  background: none;
+  border: 1px solid #333;
+  color: #666;
+  font-size: 0.8rem;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.newBtn:hover {
+  border-color: #444;
+  color: #888;
+}
+
+/* Error */
+.errorBox {
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: #1a0a0a;
+  border: 1px solid #5a1a1a;
+  color: #e06060;
+  font-size: 0.85rem;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Features */
+.features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 0.5rem;
+}
+
+.feature {
+  padding: 1rem;
+  background: #111;
+  border: 1px solid #1e1e1e;
+  border-radius: 10px;
+}
+
+.featureIcon {
+  font-size: 1rem;
+  color: #c8a96e;
+  margin-bottom: 0.5rem;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.featureLabel {
+  font-size: 0.85rem;
+  color: #ccc;
+  margin-bottom: 4px;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 500;
+}
+
+.featureDesc {
+  font-size: 0.75rem;
+  color: #555;
+  line-height: 1.5;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Preview Mode */
+.previewContainer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #0e0e0e;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+}
+
+.previewHeader {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  padding: 0 2rem;
+  background: #111;
+  border-bottom: 1px solid #222;
+}
+
+.previewGrid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: #222;
+}
+
+.previewCol {
+  background: #0e0e0e;
+  display: flex;
+  flex-direction: column;
+}
+
+.previewTitle {
+  padding: 10px;
+  text-align: center;
+  color: #ccc;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.85rem;
+  border-bottom: 1px solid #222;
+}
+
+.previewFrame {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
