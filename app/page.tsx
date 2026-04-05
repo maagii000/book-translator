@@ -291,7 +291,7 @@ export default function Home() {
               </div>
               <div className={styles.previewCol}>
                 <div className={styles.previewTitle}>Орчуулга ({outputName})</div>
-                <iframe src={downloadUrl} className={styles.previewFrame} />
+                <iframe src={downloadUrl ?? undefined} className={styles.previewFrame} />
               </div>
             </div>
           </div>
