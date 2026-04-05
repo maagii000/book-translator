@@ -1,3 +1,5 @@
+
+
 FROM python:3.10-slim
 
 # Install required system dependencies for PDF parsing (e.g., pdf2image, Poppler, OpenCV)
@@ -20,9 +22,8 @@ RUN pip install --no-cache-dir -r python/requirements.txt
 # Copy the entire python directory
 COPY python ./python
 
-# By default, main.py looks for .env.local one level above python/ directory
-# We'll copy an env file if available or rely on Docker Compose
-COPY .env.local ./.env.local
+# Environment variables should be set in Render dashboard
+# .env.local is ignored by git so we do not copy it
 
 # Run the FastAPI server natively via uvicorn
 # Render.com assigns dynamic port to $PORT, local uses 8000
