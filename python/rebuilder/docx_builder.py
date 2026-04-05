@@ -148,34 +148,38 @@ def build_from_ocr(doc_data: dict, output_path: str):
             
         is_heading = seg.get("is_heading", False)
         word_count = len(text.split())
+        font_name = seg.get("font_name", "Georgia")
+        font_size = seg.get("font_size", 12)
         
         if is_heading and (word_count <= 5 or text.isupper()):
             p = doc.add_paragraph(style="Heading 1")
             run = p.add_run(text)
             run.bold = True
-            run.font.name = 'Georgia'
-            run.font.size = Pt(20)
+            run.font.name = font_name
+            run.font.size = Pt(font_size * 1.5)
         elif is_heading:
             p = doc.add_paragraph(style="Heading 1")
             run = p.add_run(text)
             run.bold = True
-            run.font.name = 'Georgia'
-            run.font.size = Pt(16)
+            run.font.name = font_name
+            run.font.size = Pt(font_size * 1.3)
         elif text.startswith("Author Note:") or text.startswith("Advanced Note:"):
             p = doc.add_paragraph(style="Normal")
             run = p.add_run(text)
             run.italic = True
             run.font.color.rgb = RGBColor(0, 107, 255)
-            run.font.size = Pt(11)
+            run.font.size = Pt(max(10, font_size - 1))
         elif len(text) >= 2 and text[0].isdigit() and text[1] in ").":
             p = doc.add_paragraph(style="Normal")
             p.paragraph_format.left_indent = Pt(18)
             run = p.add_run(text)
+            run.font.name = font_name
+            run.font.size = Pt(font_size)
         else:
             p = doc.add_paragraph(style="Normal")
             run = p.add_run(text)
-            run.font.name = "Georgia"
-            run.font.size = Pt(12)
+            run.font.name = font_name
+            run.font.size = Pt(font_size)
 
     pages = doc_data.get("pages", [])
     for page in pages:

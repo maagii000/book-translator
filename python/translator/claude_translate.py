@@ -48,6 +48,7 @@ async def translate_segments(
     chunks = [segments[i:i+CHUNK_SIZE] for i in range(0, len(segments), CHUNK_SIZE)]
 
     async def process_chunk(chunk):
+        nonlocal done
         headings = [s for s in chunk if s.get("is_heading")]
         normal = [s for s in chunk if not s.get("is_heading")]
         if normal:
@@ -59,14 +60,15 @@ async def translate_segments(
                     results[seg["id"]] = t.strip()
                 except Exception:
                     results[seg["id"]] = seg["text"]
+                    
+        done += len(chunk)
+        if progress_cb:
+            progress_cb(done, len(segments), f"Орчуулж байна... ({done}/{len(segments)})")
 
     done = 0
     for i in range(0, len(chunks), 8):
         batch = chunks[i:i+8]
         await asyncio.gather(*[process_chunk(c) for c in batch])
-        done += sum(len(c) for c in batch)
-        if progress_cb:
-            progress_cb(done, len(segments), f"Орчуулж байна... ({done}/{len(segments)})")
 
     return results
 

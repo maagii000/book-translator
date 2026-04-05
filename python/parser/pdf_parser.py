@@ -15,7 +15,7 @@ def _fetch_ocr_for_image(img_b64: str, page_num: int) -> str:
     for attempt in range(3):
         try:
             response = client.chat.completions.create(
-                model="gpt-4o",
+                model="gpt-4o-mini",
                 max_tokens=4000,
                 messages=[{
                     "role": "user",
@@ -53,6 +53,9 @@ def parse_pdf(path: str, progress_cb=None) -> dict:
     images = []
     page_dimensions = []
     for page_num, page in enumerate(doc):
+        if progress_cb and page_num % 2 == 0:
+            progress_cb(page_num, total_pages * 2, f"Хуудас бэлтгэж байна... ({page_num}/{total_pages})")
+            
         pix = page.get_pixmap(matrix=fitz.Matrix(200/72, 200/72))
         img_bytes = pix.tobytes("png")
         img_b64 = base64.standard_b64encode(img_bytes).decode()
@@ -67,9 +70,9 @@ def parse_pdf(path: str, progress_cb=None) -> dict:
         nonlocal completed_pages
         res = _fetch_ocr_for_image(img_b64, i)
         completed_pages += 1
-        msg = f"Хуудас уншиж байна... ({completed_pages}/{total_pages})"
+        msg = f"Хуудаснаас текст уншиж байна... ({completed_pages}/{total_pages})"
         if progress_cb:
-            progress_cb(completed_pages, total_pages, msg)
+            progress_cb(total_pages + completed_pages, total_pages * 2, msg)
         print(f"📄 [PDF Parser] {msg} [Зэрэгцүүлсэн]", flush=True)
         return i, res
 
@@ -80,6 +83,36 @@ def parse_pdf(path: str, progress_cb=None) -> dict:
             extracted_texts[i] = res
 
     for page_num, extracted_text in enumerate(extracted_texts):
+        # өндөр нарийвчлалтай scan analyzr хийж фонт, size-г авах
+        default_font = "Georgia"
+        default_size = 12
+        try:
+            fonts = {}
+            sizes = {}
+            blocks = doc[page_num].get_text("dict").get("blocks", [])
+            for b in blocks:
+                if b["type"] == 0:
+                    for l in b.get("lines", []):
+                        for s in l.get("spans", []):
+                            f = s.get("font", "Georgia")
+                            sz = s.get("size", 12)
+                            txt_len = len(s.get("text", ""))
+                            fonts[f] = fonts.get(f, 0) + txt_len
+                            sizes[sz] = sizes.get(sz, 0) + txt_len
+            if fonts:
+                best_font = max(fonts.items(), key=lambda x: x[1])[0]
+                if "Arial" in best_font or "Helvetica" in best_font: default_font = "Arial"
+                elif "Times" in best_font: default_font = "Times New Roman"
+                elif "Calibri" in best_font: default_font = "Calibri"
+                elif "Courier" in best_font: default_font = "Courier New"
+                elif "Minion" in best_font: default_font = "Minion Pro"
+                elif "Garamond" in best_font: default_font = "Garamond"
+                elif "Cambria" in best_font: default_font = "Cambria"
+            if sizes:
+                default_size = max(sizes.items(), key=lambda x: x[1])[0]
+        except Exception:
+            pass
+
         paragraphs = [p.strip() for p in extracted_text.split("\n\n") if p.strip()]
         page_seg_ids = []
         for i, paragraph in enumerate(paragraphs):
@@ -89,6 +122,8 @@ def parse_pdf(path: str, progress_cb=None) -> dict:
                 "is_heading": paragraph.startswith("###"),
                 "page_num": page_num,
                 "para_index": i,
+                "font_name": default_font,
+                "font_size": default_size
             }
             segments.append(seg)
             page_seg_ids.append(seg_id)
@@ -157,7 +192,7 @@ def _parse_image_page(page, page_num, page_data, segments, seg_id, pw, ph):
     try:
         # OpenAI Vision API дуудна
         response = client.chat.completions.create(
-            model="gpt-4o",
+            model="gpt-4o-mini",
             max_tokens=4000,
             messages=[{
                 "role": "user",

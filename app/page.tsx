@@ -29,6 +29,7 @@ export default function Home() {
   const [eta, setEta] = useState("");
   const [showPreview, setShowPreview] = useState(false);
   const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [outputName, setOutputName] = useState<string>("");
   const [error, setError] = useState<string>("");
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -45,6 +46,7 @@ export default function Home() {
     setFile(f);
     setJobStatus("idle");
     setDownloadUrl(null);
+    setPreviewUrl(null);
     setProgress(0);
     setMessage("");
     setEta("");
@@ -64,6 +66,7 @@ export default function Home() {
     setMessage("Файл илгээж байна...");
     setError("");
     setDownloadUrl(null);
+    setPreviewUrl(null);
     setEta("");
     startTimeRef.current = Date.now();
 
@@ -121,6 +124,7 @@ export default function Home() {
           const name = file?.name.replace(/\.[^/.]+$/, "") + "_MN." + ext;
           setOutputName(name);
           setDownloadUrl(`${apiBase}/download/${jobId}`);
+          setPreviewUrl(`${apiBase}/download_preview/${jobId}`);
         } else if (data.status === "error") {
           clearInterval(pollRef.current!);
           setError(data.message);
@@ -139,6 +143,7 @@ export default function Home() {
     setProgress(0);
     setMessage("");
     setDownloadUrl(null);
+    setPreviewUrl(null);
     setError("");
     setEta("");
     setShowPreview(false);
@@ -291,7 +296,7 @@ export default function Home() {
               </div>
               <div className={styles.previewCol}>
                 <div className={styles.previewTitle}>Орчуулга ({outputName})</div>
-                <iframe src={downloadUrl ?? undefined} className={styles.previewFrame} />
+                <iframe src={previewUrl ?? downloadUrl ?? undefined} className={styles.previewFrame} />
               </div>
             </div>
           </div>

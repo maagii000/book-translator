@@ -115,13 +115,24 @@ async def process_job(job_id: str, input_path: str, ext: str, tmp_dir: str):
 
         if ext == ".docx":
             await asyncio.to_thread(build_docx, input_path, doc_data, output_path)
-        elif doc_data.get("source_type") == "pdf_ocr":
-            out_name = os.path.splitext(job["original_name"])[0] + "_MN.docx"
-            output_path = os.path.join(tmp_dir, out_name)
+            job["output_path"] = output_path
             job["output_name"] = out_name
-            await asyncio.to_thread(build_from_ocr, doc_data, output_path)
+            job["preview_path"] = None
         else:
-            await asyncio.to_thread(build_pdf, doc_data, output_path, original_path=input_path)
+            # DOCX (Татах зориулалттай)
+            out_name_docx = os.path.splitext(job["original_name"])[0] + "_MN.docx"
+            output_path_docx = os.path.join(tmp_dir, out_name_docx)
+            await asyncio.to_thread(build_from_ocr, doc_data, output_path_docx)
+
+            # PDF (Зэрэгцүүлэн харах Preview) - background дээр текст явуулахын тулд is_ocr асаах
+            for p in doc_data.get("pages", []): p["is_ocr"] = True
+            out_name_pdf = os.path.splitext(job["original_name"])[0] + "_MN.pdf"
+            output_path_pdf = os.path.join(tmp_dir, out_name_pdf)
+            await asyncio.to_thread(build_pdf, doc_data, output_path_pdf, original_path=input_path)
+
+            job["output_name"] = out_name_docx
+            job["output_path"] = output_path_docx
+            job["preview_path"] = output_path_pdf
 
         job["status"] = "done"
         job["progress"] = 100
@@ -172,4 +183,18 @@ def download(job_id: str):
         job["output_path"],
         filename=job["output_name"],
         media_type="application/octet-stream"
+    )
+
+@app.get("/download_preview/{job_id}")
+def download_preview(job_id: str):
+    job = jobs.get(job_id)
+    if not job or job["status"] != "done" or not job.get("preview_path"):
+        raise HTTPException(404, "Preview файл бэлэн болоогүй байна")
+    
+    out_name_pdf = os.path.splitext(job["original_name"])[0] + "_MN.pdf"
+    return FileResponse(
+        job["preview_path"],
+        filename=out_name_pdf,
+        media_type="application/pdf",
+        headers={"Content-Disposition": f"inline; filename=\"{out_name_pdf}\""}
     )
